@@ -710,6 +710,45 @@ def test_new_cookie_in_env_wins_over_saved_copy(monkeypatch):
     run(go())
 
 
+def test_whole_cookie_line_wins_and_its_other_cookies_reach_gemini(monkeypatch):
+    """Since Google's Nov 2026 change Gemini also needs OSID and the other Google cookies: a pasted cookie line
+    gives the two main cookies AND hands the rest to the Gemini client."""
+    from app import imagegen
+    from app.store import get_store
+
+    line = "Cookie: SID=s1; HSID=h1; __Secure-1PSID=PSID-LINE; __Secure-1PSIDTS=TS-LINE; OSID=o1; __Secure-OSID=o2"
+    monkeypatch.setattr(imagegen, "GEMINI_FULL_COOKIES", {"C": line})
+    made = {}
+
+    class FakeGemini:
+        def __init__(self, psid, psidts, proxy=None):
+            made.update(psid=psid, psidts=psidts)
+            self.cookies = None
+
+        async def init(self, **kw):
+            made["extra"] = {c.name: (c.value, c.domain) for c in self.cookies.jar}
+
+        def _check_account_status(self):
+            return True
+
+        async def close(self):
+            pass
+
+    monkeypatch.setattr(imagegen, "GeminiClient", FakeGemini)
+
+    async def go():
+        await get_store().set_setting("gemini_cookie_C", None)
+        assert await imagegen.pool.cookies("C") == ("PSID-LINE", "TS-LINE")
+        await imagegen.pool._client("C")
+        await imagegen.pool._drop_client("C")
+        await get_store().set_setting("gemini_cookie_C", None)
+    run(go())
+    assert made["psid"] == "PSID-LINE" and made["psidts"] == "TS-LINE"
+    assert made["extra"]["OSID"] == ("o1", "gemini.google.com")
+    assert made["extra"]["SID"][0] == "s1" and made["extra"]["SID"][1].endswith("google.com")
+    assert "__Secure-1PSID" not in made["extra"]
+
+
 def test_failed_review_email_keeps_the_post_for_the_dashboard(client, monkeypatch):
     """If the email can't be sent (e.g. relay link not set), the post still waits for approval on the dashboard."""
     async def broken_send(*a, **kw):

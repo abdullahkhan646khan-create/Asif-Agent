@@ -15,6 +15,12 @@ BING_HARDCODED_U = ("11_EQ-Lj4qPk1G11Rm_EFWi-RVzVqq0dgYM57K_gxUXD1haAdvlffgXsHFE
 # Always told when a picture cookie (Bing or Gemini) stops working, besides ALERT_EMAIL_TO / REVIEW_EMAIL_TO.
 COOKIE_ALERT_EMAIL = "abdullahfida645@gmail.com"
 
+# Since Google's change of Nov 2026, Gemini also needs its own OSID cookie and the other Google cookies, so the
+# best way is the WHOLE cookie line: {account: "name=value; name=value; ..."} copied from the browser
+# (Firefox private window → gemini.google.com → F12 → Network → reload → first "app" request → Request Headers → Cookie).
+# It wins over GEMINI_HARDCODED and GEMINI_*_COOKIES.
+GEMINI_FULL_COOKIES: dict[str, str] = {}
+
 # Gemini cookies written straight into the code: {account: (__Secure-1PSID, __Secure-1PSIDTS)}.
 # They win over GEMINI_*_1PSID / _1PSIDTS from .env or Render. Replace them here when Google logs an account out.
 # Account A is Bing (above) whenever a Bing cookie is set.
@@ -56,6 +62,10 @@ class Settings(BaseSettings):
     gemini_b_1psidts: str = ""
     gemini_c_1psid: str = ""
     gemini_c_1psidts: str = ""
+    # the whole browser cookie line for an account (see GEMINI_FULL_COOKIES above); wins over *_1PSID / *_1PSIDTS
+    gemini_a_cookies: str = ""
+    gemini_b_cookies: str = ""
+    gemini_c_cookies: str = ""
     gemini_model: str = ""  # empty = account default
     gemini_proxy: str = ""  # optional, e.g. http://user:pass@host:port if Google blocks the server's address
     gemini_health_check_hours: float = 6

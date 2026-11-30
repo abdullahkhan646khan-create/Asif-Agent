@@ -18,10 +18,11 @@ from pathlib import Path
 
 import httpx
 
-from .config import BING_HARDCODED_U, GEMINI_HARDCODED, get_settings
+from .config import BING_HARDCODED_U, GEMINI_FULL_COOKIES, GEMINI_HARDCODED, get_settings
 
 os.environ.setdefault("GEMINI_COOKIE_PATH", str(get_settings().data_dir / "gemini_cookies"))
 
+from curl_cffi.requests import Cookies  # noqa: E402
 from gemini_webapi import GeminiClient  # noqa: E402
 from gemini_webapi.exceptions import (  # noqa: E402
     AuthError, TemporarilyBlockedError, UsageLimitExceededError,
@@ -45,6 +46,24 @@ class NoImageReturned(ImageGenError):
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def parse_cookie_line(line: str) -> dict[str, str]:
+    """'a=1; b=2' (a browser's Cookie header, with or without "Cookie:" in front) -> {"a": "1", "b": "2"}."""
+    line = (line or "").strip()
+    if line.lower().startswith("cookie:"):
+        line = line[7:]
+    out = {}
+    for part in line.split(";"):
+        name, sep, value = part.strip().partition("=")
+        if sep and name.strip():
+            out[name.strip()] = value.strip().strip('"')
+    return out
+
+
+def gemini_cookie_line(slot: str) -> dict[str, str]:
+    """All the browser cookies given for a Gemini account (empty when only the two main ones were given)."""
+    return parse_cookie_line(GEMINI_FULL_COOKIES.get(slot) or getattr(get_settings(), f"gemini_{slot.lower()}_cookies", ""))
 
 
 def bing_cookie() -> str:
@@ -153,6 +172,9 @@ class GeminiPool:
         env_ts = (getattr(s, f"gemini_{slot.lower()}_1psidts") or "").strip()
         if GEMINI_HARDCODED.get(slot):  # cookies written in app/config.py win over .env / Render
             env_psid, env_ts = (v.strip() for v in GEMINI_HARDCODED[slot])
+        full = gemini_cookie_line(slot)
+        if full.get("__Secure-1PSID"):  # the whole cookie line wins over everything else
+            env_psid, env_ts = full["__Secure-1PSID"], full.get("__Secure-1PSIDTS", "")
         saved = await store.get_setting(f"gemini_cookie_{slot}") or {}
         if env_psid:
             same_login = saved.get("psid") == env_psid
@@ -228,6 +250,13 @@ class GeminiPool:
             self.clients[slot] = bing
             return bing
         client = GeminiClient(psid, psidts or None, proxy=get_settings().gemini_proxy or None)
+        extra = {k: v for k, v in gemini_cookie_line(slot).items() if k not in ("__Secure-1PSID", "__Secure-1PSIDTS")}
+        if extra:  # Google now also wants Gemini's OSID cookie and the other Google cookies (Nov 2026 change)
+            jar = Cookies()
+            for name, value in extra.items():
+                host_only = name in ("OSID", "__Secure-OSID", "__Host-GAPS")
+                jar.set(name, value, domain="gemini.google.com" if host_only else ".google.com", secure=True)
+            client.cookies = jar
         try:
             # a logged-out cookie can leave Google redirecting to its sign-in page and the login waiting forever
             await asyncio.wait_for(client.init(timeout=120, auto_close=False, auto_refresh=True, refresh_interval=600), 150)
