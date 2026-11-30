@@ -19,14 +19,42 @@ COOKIE_ALERT_EMAIL = "abdullahfida645@gmail.com"
 # best way is the WHOLE cookie line: {account: "name=value; name=value; ..."} copied from the browser
 # (Firefox private window → gemini.google.com → F12 → Network → reload → first "app" request → Request Headers → Cookie).
 # It wins over GEMINI_HARDCODED and GEMINI_*_COOKIES.
-GEMINI_FULL_COOKIES: dict[str, str] = {}
+GEMINI_FULL_COOKIES: dict[str, str] = {
+    "B": ("OSID=g.a000FAn6fPujLk6or8hr9VHXyn7W2FL-no3d5r4FCWIrj-T-xdXFQh0wIEw8FhCS8xJJJzad1wACgYKAekSARESFQHGX2MiuZCC9wp_"
+          "-UJlk6zTcHcMeRoVAUF8yKoYK6pAh4fldBeThnJwcwt00076; "
+          "HSID=AlzBr62MTjG3ifpzt; "
+          "SID=g.a000FAn6fEekgTvYz4DISz8Rv_dnVf8uX6L_d16-p7b5p2o7CUgS6GnmLYR0qBXVToryb4jXyQACgYKARQSARESFQHGX2MinrdGPg-0Ywb"
+          "xMCvuxws5gxoVAUF8yKrw79_skaxCjrMUhjw9L9Pm0076; "
+          "__Secure-1PSID=g.a000FAn6fEekgTvYz4DISz8Rv_dnVf8uX6L_d16-p7b5p2o7CUgSnFGuqUdtU04aqD9px0l7yAACgYKAWwSARESFQHGX2Mig"
+          "Mu2-jZ8Cv3ict5uzSl_dhoVAUF8yKoS3I6JfJ-e_soQU5sHfuuf0076; "
+          "__Secure-1PSIDTS=sidts-CjEBnJZzalx8LogJ_cbWD92Ab-gF5yatJ8kLVlGWoFPksM93k5p0wKe9jOj-tsU9LcKYEAA"),
+    "C": (
+          "__Secure-1PAPISID=Vz3rfc4WJ3ZfxY57/AnDlOSbI3U1hgjFTC; "
+          "__Secure-1PSID=g.a000EgkJwQpbJX_WyJo2qTSje2znCgkoR2LH8fd02gMkglocYgrU41vy0rCsKgT7H3nt0c2WpgACgYKAQYSARASFQHGX2Mi0zeZRad4IoYfKOa-vCYhxxoVAUF8yKqGU8LurnTL6XhTFYbADg3w0076; "
+          "__Secure-1PSIDCC=APD_SKEqqou-KnvGQX2UJYbFCsVdB_LzVN4RhlKRA9fc4MFsnrj3mHUn8BMy_CMt-dRbyW6y1g; "
+          "__Secure-1PSIDTS=sidts-CjIBnJZzarenmXQxtWKXoJvna5SJmaO0Kgn0hnCd9fHXlpkbEY2ONIJi2L1d671_3MtUmhAA; "
+          "__Secure-3PAPISID=Vz3rfc4WJ3ZfxY57/AnDlOSbI3U1hgjFTC; "
+          "__Secure-3PSID=g.a000EgkJwQpbJX_WyJo2qTSje2znCgkoR2LH8fd02gMkglocYgrUnKEVL6G4pvJMdIIn2fscvwACgYKAVkSARASFQHGX2MiaiLUA4toCQvSNS-5ln0HuRoVAUF8yKrjkdLBfzB3cKwh4w8-ZGWV0076; "
+          "__Secure-3PSIDCC=APD_SKHIJ6rvHojQSrDoafG49ZmAkFNHbV15zEDNhkPLevqYJeXBNaOltGw6PWl5feDF4Dai1fk; "
+          "__Secure-3PSIDTS=sidts-CjIBnJZzarenmXQxtWKXoJvna5SJmaO0Kgn0hnCd9fHXlpkbEY2ONIJi2L1d671_3MtUmhAA; "
+          "__Secure-OSID=g.a000FAkJwcRv5FIYl8KmA57PVEmvO3mrqpUQMxAy8NPnT9u_1lCSv1IIX3kMEBbKSuPIjlvbzQACgYKAZ8SARASFQHGX2Mi8S0ONe-h0ldB6DmWbKEKvxoVAUF8yKpshXZQx65xVilH2Yu3CHPI0076; "
+          "AEC=Aaa9EJpZ4aaTsOytv8DqBWTjcmbMqg1VqqfzZ9Aj7eHueFwhM4U_6Pendg; "
+          "APISID=wVfbhEydpVTGYVBN/AldB0jP2MBc9Qxs54; "
+          "COMPASS=gwus-pd=CjYACWuJV6bdbSKCsd3u60qAkVAfygccGCCfpHkG4CElBKJ49ycMN55fMbrGk3w4rTFjTPKDAK8Q2v672AYaaAAJa4lX-FsFVC1-asaR3LGoDOajFdPufnY_iT2abfNcoJAh7tB2ZzU5H2P0tDDpiNYXh8KXr-vKz2wOB5k4mmAb7o-9UlcCfKzjNlm6DEynUZTxtOEByg1HT6rm1M_RP3Jr8YBNfXsLIAEwAQ; "
+          "HSID=A1bvtw3ZWsX4Dlcdj; "
+          "NID=CrgDCAES6gIBM9Agl8ZBG6Fmog2px1WLQbvcAwrsjl5CgpZg0ZE8kGdhBxrBSF5hip3m1P08PzJe6DoZ5CT0XJvG9_9JWBXHxC_MpmHaTo8TAdmCBdojg49L5SgfjpjDgBxZfUNQER7hzvKK0Jj8BZn0UlWwMmTUqJ0BFDa05morc4zGrBX_8qcZ4X-pM4GoLZQQR-CojLeKewTXes2X34pHeOcjozGNfYHFsJZ494eIdQUUZ5PDMbz4S-7m96cEk9m5IlTXyz4aNi0eeuUIZI2gbP47P_t2jW-TSxj28G_K3YZ6kSdIz4YyxVCBjTcczgwon-RU4qCVZ0NayMUkH7UTy1fn-WMyi2S8H-auT4JNlyaRzTNGGXhX58eHfbepkhOek-YtJMgm1m9QsnEDaBp3-PkefdhahvLMDGcWgoib2Vrzm4H-WP2FZAnn5EzsA5lmGL1wKF3UYEL_1it66Xi_DxOLHPd1-sqWjicdbEL9PCgBMkUBcEpCz2TGIf0lLGlstpP4PjxxgH_IoO0NL4_osE4dGrbU9CXXs3ois0ksr0aMNeLACoTxcnLPex_49yKwNWSsDVX_GgI; "
+          "OSID=g.a000FAkJwcRv5FIYl8KmA57PVEmvO3mrqpUQMxAy8NPnT9u_1lCSNplwBIHFhK1WN23DTGNtDwACgYKAcASARASFQHGX2MikntzjzziowCpLZw5iF2FMxoVAUF8yKoXwbNjCHKQYvv9hg0Of0H30076; "
+          "SAPISID=Vz3rfc4WJ3ZfxY57/AnDlOSbI3U1hgjFTC; "
+          "SEARCH_SAMESITE=CgQIs6IB; "
+          "SID=g.a000EgkJwQpbJX_WyJo2qTSje2znCgkoR2LH8fd02gMkglocYgrURIFdVPaCLFaKndDDt07FegACgYKAcgSARASFQHGX2MiIsE99VDKF52_5b6bPovfIBoVAUF8yKr2NYVj17iT-mt1ViPbdgNp0076; "
+          "SIDCC=APD_SKGghWZolySh9Jvmu7MC_1lc-Bvb9y70sEUhTRQAlPeaQRAoNNS-jvqwFa3LU7PXTz1AQg; "
+          "SSID=AHyqYkCw3Elyt9_fk"),
+}
 
 # Gemini cookies written straight into the code: {account: (__Secure-1PSID, __Secure-1PSIDTS)}.
 # They win over GEMINI_*_1PSID / _1PSIDTS from .env or Render. Replace them here when Google logs an account out.
 # Account A is Bing (above) whenever a Bing cookie is set.
 GEMINI_HARDCODED = {
-    "B": ("g.a000EQnWVyqXjIiIcNg7ozGmFRl-Z2L9szWC-3uFXMKGisokG50aiRfjlynQjKth_TqnMy-t9gACgYKAQkSARESFQHGX2MiAg6vzUZSZ4l21OUW2-nDzBoVAUF8yKoQA8a1NYhAu-eVMxgANbep0076",
-          "sidts-CjIBnJZzav2gY8MKD94hxx6yuG7W_3OMV-UHLb4A39pyMsJa2dxiDKr5yxwvUP9AWDu8VxAA"),  # backup when A stops working
 }
 
 
