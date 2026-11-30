@@ -228,7 +228,15 @@ class GeminiPool:
             self.clients[slot] = bing
             return bing
         client = GeminiClient(psid, psidts or None, proxy=get_settings().gemini_proxy or None)
-        await client.init(timeout=240, auto_close=False, auto_refresh=True, refresh_interval=600)
+        try:
+            # a logged-out cookie can leave Google redirecting to its sign-in page and the login waiting forever
+            await asyncio.wait_for(client.init(timeout=120, auto_close=False, auto_refresh=True, refresh_interval=600), 150)
+        except asyncio.TimeoutError:
+            try:
+                await asyncio.wait_for(client.close(), 10)
+            except BaseException:
+                pass
+            raise AuthError("Google did not log in with this cookie within 150 seconds (it sends it to the sign-in page)")
         if not client._check_account_status():
             status = getattr(client.account_status, "name", str(client.account_status))
             await client.close()
