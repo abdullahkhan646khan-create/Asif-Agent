@@ -20,14 +20,12 @@ COOKIE_ALERT_EMAIL = "abdullahfida645@gmail.com"
 # (Firefox private window → gemini.google.com → F12 → Network → reload → first "app" request → Request Headers → Cookie).
 # It wins over GEMINI_HARDCODED and GEMINI_*_COOKIES.
 GEMINI_FULL_COOKIES: dict[str, str] = {
-    "B": ("OSID=g.a000FAn6fPujLk6or8hr9VHXyn7W2FL-no3d5r4FCWIrj-T-xdXFQh0wIEw8FhCS8xJJJzad1wACgYKAekSARESFQHGX2MiuZCC9wp_"
-          "-UJlk6zTcHcMeRoVAUF8yKoYK6pAh4fldBeThnJwcwt00076; "
-          "HSID=AlzBr62MTjG3ifpzt; "
-          "SID=g.a000FAn6fEekgTvYz4DISz8Rv_dnVf8uX6L_d16-p7b5p2o7CUgS6GnmLYR0qBXVToryb4jXyQACgYKARQSARESFQHGX2MinrdGPg-0Ywb"
-          "xMCvuxws5gxoVAUF8yKrw79_skaxCjrMUhjw9L9Pm0076; "
-          "__Secure-1PSID=g.a000FAn6fEekgTvYz4DISz8Rv_dnVf8uX6L_d16-p7b5p2o7CUgSnFGuqUdtU04aqD9px0l7yAACgYKAWwSARESFQHGX2Mig"
-          "Mu2-jZ8Cv3ict5uzSl_dhoVAUF8yKoS3I6JfJ-e_soQU5sHfuuf0076; "
-          "__Secure-1PSIDTS=sidts-CjEBnJZzalx8LogJ_cbWD92Ab-gF5yatJ8kLVlGWoFPksM93k5p0wKe9jOj-tsU9LcKYEAA"),
+    "B": (
+          "SID=g.a000FQn6fFq7_AkAcvkMxy8QeWnd7-qIeZa-71A-V_-v5FGt2VtW4aMD0ij0tLIF_NzLPA7I0QACgYKAWoSARESFQHGX2Mi4tiwlzc6rjC_IRrsUFbIERoVAUF8yKplaDF-JbMoRcB_kQJmfau50076; "
+          "OSID=g.a000FQn6fCAHJMYfOBdwqzppaPBJg19kzbGPdZm4TVnE_jMU_tenZLFuv1rIGF9aTBRLLO0GGgACgYKATISARESFQHGX2MisWqyxrx8g2EmMKCH6MdvSxoVAUF8yKqIDIH1QzzcocJSHGIvzTrl0076; "
+          "HSID=Azcg4rCxgGfeyj2cS; "
+          "__Secure-1PSID=g.a000FQn6fFq7_AkAcvkMxy8QeWnd7-qIeZa-71A-V_-v5FGt2VtWA6QZ1Fp8HFaHQ1M5WMLWNAACgYKAT8SARESFQHGX2MiGtLtmSTbr5dYPWqeB-edxRoVAUF8yKo4C_YGGrP5lIMSxB_Dx_pS0076; "
+          "NID=CvQCCAESpgIBM9Agl1RDL1n8G880YIEj3byuJ7uQyQT9DYYolaOkrYBPfubBgcDWP5WCAxP6_YrvnVq8YQe7lNS9d6vxToaOqc0q-YVhAe-2bPh20rbM811UdDXBtHFC9_9DGnKyjLJ8S3dznnq_xqrvMdYGv4dI65KLaBzLXmz1JoXnucWoSLbenAVrGMOmjttwJSmcVUsfPW2mYzaHBxDkjAfPXbeBItH-_o7lQxt-dS2MOBngpnP3btHeYriJczsQtafCW8mMZn67iZ-x8Pm7eBwUp-SULrKuYuNKsZlha3I_nV9B4Y3VzOnKg9Xg7CcTsvPRZ_f_ZoawTtgKCFdtDrvy-zHNW7IRMx5ECEcWy811M6bfHKRa8kUnWIUuHHbIuk5jcjUsp5GwIyYoATJFAXBKQs87BxyC7gJNX80y9Bxof7QWDaljju4Btp2rjb7FEZe2XamBwqvJW49_FvQxVkswbLvcG27eaGeTuXpwSonQ3XII"),
     "C": (
           "__Secure-1PAPISID=Vz3rfc4WJ3ZfxY57/AnDlOSbI3U1hgjFTC; "
           "__Secure-1PSID=g.a000EgkJwQpbJX_WyJo2qTSje2znCgkoR2LH8fd02gMkglocYgrU41vy0rCsKgT7H3nt0c2WpgACgYKAQYSARASFQHGX2Mi0zeZRad4IoYfKOa-vCYhxxoVAUF8yKqGU8LurnTL6XhTFYbADg3w0076; "
