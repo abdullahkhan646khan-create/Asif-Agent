@@ -185,6 +185,13 @@ async def health(request: Request):
     info = {"version": os.environ.get("RENDER_GIT_COMMIT", "local")[:7], "awake_since": iso(STARTED_AT),
             "face_check": importlib.util.find_spec("cv2") is not None,  # OpenCV installed (not loaded here)
             "heartbeat": HEARTBEAT, "last_visit": LAST_VISIT}
+    if request.query_params.get("images"):
+        # /health?images=1: how each picture account is doing on this server (never the cookie values)
+        try:
+            info["images"] = {s: {k: (v[:300] if isinstance(v, str) else v) for k, v in (await pool.status(s)).items()
+                                  if k != "slot"} for s in ("A", "B", "C")}
+        except Exception as e:
+            info["images"] = {"error": f"{type(e).__name__}: {e}"[:200]}
     try:
         await get_store().ping()
         return {"ok": True, "store": get_store().kind, **info}
